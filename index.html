@@ -398,7 +398,7 @@ const RADAR_TOKEN = "CjXHIPSe6iJVnDQiF_yweLr7rJ3sQPdi";
    Desde el 13-oct `montasa/` esta cerrada: el guion lee con la sesion de
    Jarvis en Nexo (aprobada antes del 30-oct). Sin ella contaba "0 con orden"
    y por eso ahora se niega a imprimir el cruce si no lee las dos empresas. */
-const CRUCE_TALLER = { fecha:"2026-11-29", parados:54, conOrden:6, sinOrden:48 };
+const CRUCE_TALLER = { fecha:"2026-11-30", parados:54, conOrden:6, sinOrden:48 };
 
 /* ── Alertas comerciales que RADAR ya levanta (tabla alertas_operacion) ──
    Solo CUENTAS, sin nombres de cliente ni montos: este repo es público. El
@@ -406,7 +406,7 @@ const CRUCE_TALLER = { fecha:"2026-11-29", parados:54, conOrden:6, sinOrden:48 }
    cada mañana; [abiertas, nuevas en los últimos 7 días]. `rentas` dice
    cuántas rentas traen fecha de fin, que es lo que haría falta para avisar
    de las que vencen. */
-const ALERTAS_RADAR = { fecha:"2026-11-29", tipos:{"actividad_vencida":[572,36],"cotiz_sin_seguimiento":[548,3],"cron_caido":[0,0],"cuenta_estancada":[436,2],"forecast_sin_presentar":[29,4],"lead_sin_asignar":[463,34],"lead_sin_respuesta":[106,22]}, rentas:{total:96, conFin:1} };
+const ALERTAS_RADAR = { fecha:"2026-11-30", tipos:{"actividad_vencida":[572,36],"cotiz_sin_seguimiento":[548,3],"cron_caido":[0,0],"cuenta_estancada":[436,2],"forecast_sin_presentar":[29,4],"lead_sin_asignar":[463,34],"lead_sin_respuesta":[106,22]}, rentas:{total:96, conFin:1} };
 
 /* ── El corte con SQL. Fecha visible para que se note si envejece. ──
    Se regenera con `python herramientas/corte.py`: lee RADAR y la base del
@@ -414,7 +414,7 @@ const ALERTAS_RADAR = { fecha:"2026-11-29", tipos:{"actividad_vencida":[572,36],
    que explica este comentario son las mismas que aplica ese guion; si se
    cambia una, se cambia la otra en el mismo commit. */
 const CORTE = {
-  fecha: "2026-11-29",
+  fecha: "2026-11-30",
   /* `id` es el empresa_id literal de la tabla `equipos`, y va a la vista a
      proposito: son OTROS que los del lado comercial.
 
@@ -427,7 +427,7 @@ const CORTE = {
      numeros no cambian. */
   empresas: [
     { nombre:"MT Rental", id:"mtrental + honduras", renta:16,  disp:17, rep:22, mant:7, total:62  },
-    { nombre:"Monhaco",   id:"monhaco",             renta:112, disp:8,  rep:23, mant:2, total:145 }
+    { nombre:"Monhaco",   id:"monhaco",             renta:113, disp:9,  rep:23, mant:2, total:147 }
   ],
 
   /* LA TABLA DE ARRIBA CUENTA TODA LA FLOTA; ESTA SOLO LO RENTABLE.
@@ -529,7 +529,7 @@ const CORTE = {
    la app del taller. Si envejece, se nota por la fecha.
    ═══════════════════════════════════════════════════════════════════ */
 const LECTURA = {
-  fecha: "2026-11-29",
+  fecha: "2026-11-30",
 
   /* LAS 869 PERDIDAS DEL 2026-04-11 NO SE CUENTAN, Y ES EL AJUSTE MAS
      IMPORTANTE DE TODO ESTE BLOQUE.
@@ -557,7 +557,7 @@ const LECTURA = {
   },
 
   frenado: {
-    total: 1328, valor: 7306315, quietas30: 1226, quietas90: 703, valor90: 4668674,
+    total: 1328, valor: 7306315, quietas30: 1226, quietas90: 712, valor90: 4715960,
     residuo: ["Sin una sola nota escrita", "No se entiende qué dice"],
     causas: [
       ["Sin una sola nota escrita",         948,  6063374],
