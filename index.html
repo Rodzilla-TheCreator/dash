@@ -398,7 +398,7 @@ const RADAR_TOKEN = "CjXHIPSe6iJVnDQiF_yweLr7rJ3sQPdi";
    Desde el 13-oct `montasa/` esta cerrada: el guion lee con la sesion de
    Jarvis en Nexo (aprobada antes del 30-oct). Sin ella contaba "0 con orden"
    y por eso ahora se niega a imprimir el cruce si no lee las dos empresas. */
-const CRUCE_TALLER = { fecha:"2026-12-08", parados:54, conOrden:7, sinOrden:47 };
+const CRUCE_TALLER = { fecha:"2026-12-09", parados:58, conOrden:7, sinOrden:51 };
 
 /* ── Alertas comerciales que RADAR ya levanta (tabla alertas_operacion) ──
    Solo CUENTAS, sin nombres de cliente ni montos: este repo es público. El
@@ -406,7 +406,7 @@ const CRUCE_TALLER = { fecha:"2026-12-08", parados:54, conOrden:7, sinOrden:47 }
    cada mañana; [abiertas, nuevas en los últimos 7 días]. `rentas` dice
    cuántas rentas traen fecha de fin, que es lo que haría falta para avisar
    de las que vencen. */
-const ALERTAS_RADAR = { fecha:"2026-12-08", tipos:{"actividad_vencida":[2,2],"cotiz_sin_seguimiento":[474,4],"cron_caido":[0,0],"cuenta_estancada":[386,5],"forecast_sin_presentar":[23,3],"lead_sin_asignar":[463,20],"lead_sin_respuesta":[67,12]}, rentas:{total:96, conFin:1} };
+const ALERTAS_RADAR = { fecha:"2026-12-09", tipos:{"actividad_vencida":[3,3],"cotiz_sin_seguimiento":[473,4],"cron_caido":[0,0],"cuenta_estancada":[387,6],"forecast_sin_presentar":[19,3],"lead_sin_asignar":[463,14],"lead_sin_respuesta":[67,6]}, rentas:{total:96, conFin:1} };
 
 /* ── El corte con SQL. Fecha visible para que se note si envejece. ──
    Se regenera con `python herramientas/corte.py`: lee RADAR y la base del
@@ -414,7 +414,7 @@ const ALERTAS_RADAR = { fecha:"2026-12-08", tipos:{"actividad_vencida":[2,2],"co
    que explica este comentario son las mismas que aplica ese guion; si se
    cambia una, se cambia la otra en el mismo commit. */
 const CORTE = {
-  fecha: "2026-12-08",
+  fecha: "2026-12-09",
   /* `id` es el empresa_id literal de la tabla `equipos`, y va a la vista a
      proposito: son OTROS que los del lado comercial.
 
@@ -427,7 +427,7 @@ const CORTE = {
      numeros no cambian. */
   empresas: [
     { nombre:"MT Rental", id:"mtrental + honduras", renta:15,  disp:17, rep:22, mant:6, total:60  },
-    { nombre:"Monhaco",   id:"monhaco",             renta:111, disp:9,  rep:23, mant:3, total:146 }
+    { nombre:"Monhaco",   id:"monhaco",             renta:107, disp:9,  rep:23, mant:7, total:146 }
   ],
 
   /* LA TABLA DE ARRIBA CUENTA TODA LA FLOTA; ESTA SOLO LO RENTABLE.
@@ -480,10 +480,10 @@ const CORTE = {
      Los precios de Monhaco se cargaron el 2026-09-22; hasta entonces sus
      129 equipos estaban en cero y el potencial salía cortado a la mitad. */
   plata: [
-    { estado:"En renta (ya entra)",     usd:108720 },
+    { estado:"En renta (ya entra)",     usd:105710 },
     { estado:"Disponible (fácil)",      usd:9740   },
     { estado:"En reparación (frenado)", usd:51900  },
-    { estado:"En mantenimiento",        usd:12880  }
+    { estado:"En mantenimiento",        usd:15890  }
   ],
 
   /* De los RENTABLES parados sin precio, de quién son. Fue de 21 a 5 al
@@ -529,7 +529,7 @@ const CORTE = {
    la app del taller. Si envejece, se nota por la fecha.
    ═══════════════════════════════════════════════════════════════════ */
 const LECTURA = {
-  fecha: "2026-12-08",
+  fecha: "2026-12-09",
 
   /* LAS 869 PERDIDAS DEL 2026-04-11 NO SE CUENTAN, Y ES EL AJUSTE MAS
      IMPORTANTE DE TODO ESTE BLOQUE.
@@ -540,13 +540,13 @@ const LECTURA = {
      $6.1M de los $9.5M. Contarlas hacia parecer que el 55% de las perdidas
      no decia por que; sacandolas, el 85% si lo dice. */
   perdidas: {
-    total: 650, conMotivo: 572, sinMotivo: 78, migracion: 869,
-    migracionUsd: 6122022, todasUsd: 9577030,
+    total: 651, conMotivo: 573, sinMotivo: 78, migracion: 869,
+    migracionUsd: 6122022, todasUsd: 9577031,
     residuo: ["Otro"],
     motivos: [
       ["Cliente postergó la decisión",            148,   974162],
       ["Proyecto cancelado",                       94,  1056624],
-      ["Otro",                                     80,   231157],
+      ["Otro",                                     81,   231158],
       ["Falta de inventario / disponibilidad",     72,    68760],
       ["Presupuesto insuficiente del cliente",     71,   654266],
       ["Necesidades no alineadas",                 47,    74113],
@@ -557,15 +557,15 @@ const LECTURA = {
   },
 
   frenado: {
-    total: 1305, valor: 7229702, quietas30: 1186, quietas90: 815, valor90: 4995698,
+    total: 1309, valor: 7230663, quietas30: 1186, quietas90: 818, valor90: 5023656,
     residuo: ["Sin una sola nota escrita", "No se entiende qué dice"],
     causas: [
-      ["Sin una sola nota escrita",         912,  5973642],
-      ["Nos toca mover a nosotros",         146,   387681],
-      ["No se entiende qué dice",            93,   167353],
-      ["Esperando decisión del cliente",     59,   385610],
+      ["Sin una sola nota escrita",         913,  5974506],
+      ["Nos toca mover a nosotros",         146,   387777],
+      ["No se entiende qué dice",            94,   167354],
+      ["Esperando decisión del cliente",     60,   385610],
       ["Dice «pendiente» y nada más",        46,    90001],
-      ["El cliente no responde",             25,   121395],
+      ["El cliente no responde",             26,   121395],
       ["Sin canal para contactarlo",         15,    19230],
       ["Postergado a una fecha",              9,    84789]
     ]
@@ -588,10 +588,10 @@ const LECTURA = {
     perdidasSinLinea: 147, fueraDelCatalogo: 0, fueraUsd: 0,
     lineas: [
       ["Renta y Leasing Operativo",  150,   380645,   50,  117],
-      ["Repuestos y Suministros",    110,   122991,   49,   54],
+      ["Repuestos y Suministros",    110,   122992,   49,   56],
       ["Venta de Equipo",             89,  1633890,    9,  116],
-      ["Renta por Hora",              60,   624805,   41,   25],
-      ["Certificación de Operador",   47,    23539,   21,  122],
+      ["Renta por Hora",              61,   624805,   41,   25],
+      ["Certificación de Operador",   47,    23539,   21,  123],
       ["Mano de Obra",                34,    39710,   51,   16],
       ["Fletes",                       8,     3499,    3,    1],
       ["Revisiones IHTT",              5,    95500,   16,    5]
