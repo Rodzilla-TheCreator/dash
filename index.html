@@ -398,7 +398,7 @@ const RADAR_TOKEN = "CjXHIPSe6iJVnDQiF_yweLr7rJ3sQPdi";
    Desde el 13-oct `montasa/` esta cerrada: el guion lee con la sesion de
    Jarvis en Nexo (aprobada antes del 30-oct). Sin ella contaba "0 con orden"
    y por eso ahora se niega a imprimir el cruce si no lee las dos empresas. */
-const CRUCE_TALLER = { fecha:"2026-12-23", parados:60, conOrden:6, sinOrden:54 };
+const CRUCE_TALLER = { fecha:"2026-12-24", parados:60, conOrden:5, sinOrden:55 };
 
 /* ── Alertas comerciales que RADAR ya levanta (tabla alertas_operacion) ──
    Solo CUENTAS, sin nombres de cliente ni montos: este repo es público. El
@@ -406,7 +406,7 @@ const CRUCE_TALLER = { fecha:"2026-12-23", parados:60, conOrden:6, sinOrden:54 }
    cada mañana; [abiertas, nuevas en los últimos 7 días]. `rentas` dice
    cuántas rentas traen fecha de fin, que es lo que haría falta para avisar
    de las que vencen. */
-const ALERTAS_RADAR = { fecha:"2026-12-23", tipos:{"actividad_vencida":[30,16],"cotiz_sin_seguimiento":[539,101],"cron_caido":[2,1],"cuenta_estancada":[360,57],"forecast_sin_presentar":[19,3],"lead_sin_asignar":[507,52],"lead_sin_respuesta":[79,12]}, rentas:{total:96, conFin:1} };
+const ALERTAS_RADAR = { fecha:"2026-12-24", tipos:{"actividad_vencida":[33,17],"cotiz_sin_seguimiento":[539,93],"cron_caido":[2,1],"cuenta_estancada":[367,59],"forecast_sin_presentar":[19,3],"lead_sin_asignar":[508,48],"lead_sin_respuesta":[79,11]}, rentas:{total:96, conFin:1} };
 
 /* ── El corte con SQL. Fecha visible para que se note si envejece. ──
    Se regenera con `python herramientas/corte.py`: lee RADAR y la base del
@@ -414,7 +414,7 @@ const ALERTAS_RADAR = { fecha:"2026-12-23", tipos:{"actividad_vencida":[30,16],"
    que explica este comentario son las mismas que aplica ese guion; si se
    cambia una, se cambia la otra en el mismo commit. */
 const CORTE = {
-  fecha: "2026-12-23",
+  fecha: "2026-12-24",
   /* `id` es el empresa_id literal de la tabla `equipos`, y va a la vista a
      proposito: son OTROS que los del lado comercial.
 
@@ -529,7 +529,7 @@ const CORTE = {
    la app del taller. Si envejece, se nota por la fecha.
    ═══════════════════════════════════════════════════════════════════ */
 const LECTURA = {
-  fecha: "2026-12-23",
+  fecha: "2026-12-24",
 
   /* LAS 869 PERDIDAS DEL 2026-04-11 NO SE CUENTAN, Y ES EL AJUSTE MAS
      IMPORTANTE DE TODO ESTE BLOQUE.
@@ -541,31 +541,31 @@ const LECTURA = {
      no decia por que; sacandolas, el 85% si lo dice. */
   perdidas: {
     total: 963, conMotivo: 884, sinMotivo: 79, migracion: 869,
-    migracionUsd: 6122022, todasUsd: 11086978,
+    migracionUsd: 6122022, todasUsd: 11087662,
     residuo: ["Otro"],
     motivos: [
-      ["Asesor salio de la empresa",              233,  1253588],
-      ["Cliente postergó la decisión",            152,   980334],
-      ["Otro",                                    128,   391759],
-      ["Proyecto cancelado",                      100,  1088531],
-      ["Falta de inventario / disponibilidad",     81,    91716],
+      ["Asesor salio de la empresa",              233,  1254166],
+      ["Cliente postergó la decisión",            152,   980338],
+      ["Otro",                                    128,   391782],
+      ["Proyecto cancelado",                      100,  1088541],
+      ["Falta de inventario / disponibilidad",     81,    91718],
       ["Presupuesto insuficiente del cliente",     73,   660104],
-      ["Necesidades no alineadas",                 49,    80287],
-      ["Precio muy alto",                          35,   233888],
-      ["Se fue con la competencia",                30,   122999],
+      ["Necesidades no alineadas",                 49,    80294],
+      ["Precio muy alto",                          35,   233890],
+      ["Se fue con la competencia",                30,   123058],
       ["Falta de seguimiento",                      3,      269]
     ]
   },
 
   frenado: {
-    total: 1346, valor: 9350991, quietas30: 1073, quietas90: 727, valor90: 4811415,
+    total: 1346, valor: 9407474, quietas30: 1087, quietas90: 739, valor90: 4816448,
     residuo: ["Sin una sola nota escrita", "No se entiende qué dice"],
     causas: [
-      ["Sin una sola nota escrita",        1033,  8377870],
-      ["Nos toca mover a nosotros",         113,   260465],
-      ["No se entiende qué dice",            79,   108305],
-      ["Esperando decisión del cliente",     43,   412724],
-      ["Dice «pendiente» y nada más",        39,    40297],
+      ["Sin una sola nota escrita",        1032,  8434038],
+      ["Nos toca mover a nosotros",         113,   260627],
+      ["No se entiende qué dice",            80,   108321],
+      ["Esperando decisión del cliente",     43,   412852],
+      ["Dice «pendiente» y nada más",        39,    40305],
       ["El cliente no responde",             22,    76395],
       ["Sin canal para contactarlo",         15,    19230],
       ["Postergado a una fecha",              2,    55704]
@@ -588,11 +588,11 @@ const LECTURA = {
   demanda: {
     perdidasSinLinea: 299, fueraDelCatalogo: 0, fueraUsd: 0,
     lineas: [
-      ["Renta y Leasing Operativo",  202,   557989,   54,   78],
-      ["Repuestos y Suministros",    133,   148676,   45,   59],
-      ["Venta de Equipo",            121,  2363638,   10,   94],
+      ["Renta y Leasing Operativo",  202,   558002,   54,   79],
+      ["Repuestos y Suministros",    133,   148691,   45,   59],
+      ["Venta de Equipo",            121,  2364211,   10,   94],
       ["Certificación de Operador",   75,    39029,   19,  104],
-      ["Renta por Hora",              69,   636820,   42,   29],
+      ["Renta por Hora",              69,   636846,   42,   29],
       ["Mano de Obra",                45,    45227,   45,   11],
       ["Revisiones IHTT",             11,    98234,   14,    1],
       ["Fletes",                       8,     3499,    3,    1]
