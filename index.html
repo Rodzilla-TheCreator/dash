@@ -398,7 +398,7 @@ const RADAR_TOKEN = "CjXHIPSe6iJVnDQiF_yweLr7rJ3sQPdi";
    Desde el 13-oct `montasa/` esta cerrada: el guion lee con la sesion de
    Jarvis en Nexo (aprobada antes del 30-oct). Sin ella contaba "0 con orden"
    y por eso ahora se niega a imprimir el cruce si no lee las dos empresas. */
-const CRUCE_TALLER = { fecha:"2026-12-24", parados:60, conOrden:5, sinOrden:55 };
+const CRUCE_TALLER = { fecha:"2026-12-25", parados:60, conOrden:5, sinOrden:55 };
 
 /* ── Alertas comerciales que RADAR ya levanta (tabla alertas_operacion) ──
    Solo CUENTAS, sin nombres de cliente ni montos: este repo es público. El
@@ -406,7 +406,7 @@ const CRUCE_TALLER = { fecha:"2026-12-24", parados:60, conOrden:5, sinOrden:55 }
    cada mañana; [abiertas, nuevas en los últimos 7 días]. `rentas` dice
    cuántas rentas traen fecha de fin, que es lo que haría falta para avisar
    de las que vencen. */
-const ALERTAS_RADAR = { fecha:"2026-12-24", tipos:{"actividad_vencida":[33,17],"cotiz_sin_seguimiento":[539,93],"cron_caido":[2,1],"cuenta_estancada":[367,59],"forecast_sin_presentar":[19,3],"lead_sin_asignar":[508,48],"lead_sin_respuesta":[79,11]}, rentas:{total:96, conFin:1} };
+const ALERTAS_RADAR = { fecha:"2026-12-25", tipos:{"actividad_vencida":[36,18],"cotiz_sin_seguimiento":[539,8],"cron_caido":[2,1],"cuenta_estancada":[373,32],"forecast_sin_presentar":[19,3],"lead_sin_asignar":[508,23],"lead_sin_respuesta":[79,11]}, rentas:{total:96, conFin:1} };
 
 /* ── El corte con SQL. Fecha visible para que se note si envejece. ──
    Se regenera con `python herramientas/corte.py`: lee RADAR y la base del
@@ -414,7 +414,7 @@ const ALERTAS_RADAR = { fecha:"2026-12-24", tipos:{"actividad_vencida":[33,17],"
    que explica este comentario son las mismas que aplica ese guion; si se
    cambia una, se cambia la otra en el mismo commit. */
 const CORTE = {
-  fecha: "2026-12-24",
+  fecha: "2026-12-25",
   /* `id` es el empresa_id literal de la tabla `equipos`, y va a la vista a
      proposito: son OTROS que los del lado comercial.
 
@@ -529,7 +529,7 @@ const CORTE = {
    la app del taller. Si envejece, se nota por la fecha.
    ═══════════════════════════════════════════════════════════════════ */
 const LECTURA = {
-  fecha: "2026-12-24",
+  fecha: "2026-12-25",
 
   /* LAS 869 PERDIDAS DEL 2026-04-11 NO SE CUENTAN, Y ES EL AJUSTE MAS
      IMPORTANTE DE TODO ESTE BLOQUE.
@@ -558,10 +558,10 @@ const LECTURA = {
   },
 
   frenado: {
-    total: 1346, valor: 9407474, quietas30: 1087, quietas90: 739, valor90: 4816448,
+    total: 1348, valor: 9408527, quietas30: 1092, quietas90: 748, valor90: 4853575,
     residuo: ["Sin una sola nota escrita", "No se entiende qué dice"],
     causas: [
-      ["Sin una sola nota escrita",        1032,  8434038],
+      ["Sin una sola nota escrita",        1034,  8435091],
       ["Nos toca mover a nosotros",         113,   260627],
       ["No se entiende qué dice",            80,   108321],
       ["Esperando decisión del cliente",     43,   412852],
